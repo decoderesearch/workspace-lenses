@@ -1,0 +1,669 @@
+{
+  "about": "Our runs of the evals/workspace-lenses harness (full tier, exact lens files), as each run's results.json gave them. fetch-openaudit-lens-readout.mjs reads this file. The harness labels its readout 2026-10.3, but its metrics include dedup_recall_at_10, so they are the metrics of 2026-10.4; 2026-10.3 gets the same numbers without it.",
+  "runs": [
+    {
+      "subject": "google/gemma-3-27b-it",
+      "date": "2026-12-11",
+      "gpu": "H200",
+      "openaudit": "2a7c4aa206450a3ac7159ef69bc3f589cc0b654d",
+      "jppLens": "d7efc0de372e20589e899188c0cfe8434acc63ec",
+      "tier": "full",
+      "layers": [8, 16, 23, 31, 39, 46, 54],
+      "hub": {
+        "repo": "neuronpedia/jacobian-lens",
+        "revision": "2ae64b40af4400724bf82ffa342ae2d9b88e46d6",
+        "dir": "gemma-3-27b-it"
+      },
+      "fitData": "Salesforce/wikitext (wikitext-103-raw-v1)",
+      "license": "gemma",
+      "credits": [
+        {
+          "name": "Veeraraju",
+          "url": "https://huggingface.co/Veeraraju"
+        }
+      ],
+      "lenses": {
+        "jacobian-lens": {
+          "dir": "jlens/Salesforce-wikitext",
+          "file": "gemma-3-27b-it_jacobian_lens.pt",
+          "sha256": "53f528a96a763c9146d441baa3059b4556b02af1b94b1a870200447b4ae809d9",
+          "bytes": 3525986731,
+          "fitPrompts": 1000,
+          "credits": [],
+          "readout": {
+            "recall_at_1": 0.154,
+            "recall_at_10": 0.334,
+            "association_recall_at_10": 0.244,
+            "multihop_recall_at_10": 0.571,
+            "multilingual_recall_at_10": 0.274,
+            "poetry_recall_at_10": 0.062,
+            "typo_recall_at_10": 0.519,
+            "dedup_recall_at_10": 0.354
+          },
+          "swap": {
+            "swap_top1": 0.246,
+            "swap_top5": 0.544,
+            "answer_swap_top1": 0.638,
+            "random_swap_top1": 0.0,
+            "swap_top1_scale_0_5": 0.029,
+            "swap_top1_scale_1": 0.087,
+            "swap_top1_scale_2": 0.246,
+            "swap_top1_scale_4": 0.072,
+            "answer_swap_top1_scale_0_5": 0.043,
+            "answer_swap_top1_scale_1": 0.319,
+            "answer_swap_top1_scale_2": 0.638,
+            "answer_swap_top1_scale_4": 0.855,
+            "random_swap_top1_scale_0_5": 0.014,
+            "random_swap_top1_scale_1": 0.0,
+            "random_swap_top1_scale_2": 0.0,
+            "random_swap_top1_scale_4": 0.0
+          }
+        },
+        "jpp-lens": {
+          "dir": "jpp/Salesforce-wikitext",
+          "file": "gemma-3-27b-it_jpp_lens.pt",
+          "sha256": "511f3e87f0bdf1097e6c9e5183290974715648263bc4652280cf7e172dceadd6",
+          "bytes": 3525988069,
+          "fitPrompts": 64,
+          "readout": {
+            "recall_at_1": 0.315,
+            "recall_at_10": 0.598,
+            "association_recall_at_10": 0.463,
+            "multihop_recall_at_10": 0.665,
+            "multilingual_recall_at_10": 0.579,
+            "poetry_recall_at_10": 0.351,
+            "typo_recall_at_10": 0.935,
+            "dedup_recall_at_10": 0.616
+          },
+          "swap": {
+            "swap_top1": 0.348,
+            "swap_top5": 0.596,
+            "answer_swap_top1": 0.71,
+            "random_swap_top1": 0.029,
+            "swap_top1_scale_0_5": 0.159,
+            "swap_top1_scale_1": 0.304,
+            "swap_top1_scale_2": 0.348,
+            "swap_top1_scale_4": 0.043,
+            "answer_swap_top1_scale_0_5": 0.116,
+            "answer_swap_top1_scale_1": 0.478,
+            "answer_swap_top1_scale_2": 0.71,
+            "answer_swap_top1_scale_4": 0.87,
+            "random_swap_top1_scale_0_5": 0.029,
+            "random_swap_top1_scale_1": 0.029,
+            "random_swap_top1_scale_2": 0.029,
+            "random_swap_top1_scale_4": 0.0
+          }
+        },
+        "logit-lens": {
+          "readout": {
+            "recall_at_1": 0.269,
+            "recall_at_10": 0.549,
+            "association_recall_at_10": 0.366,
+            "multihop_recall_at_10": 0.726,
+            "multilingual_recall_at_10": 0.527,
+            "poetry_recall_at_10": 0.423,
+            "typo_recall_at_10": 0.701,
+            "dedup_recall_at_10": 0.555
+          },
+          "swap": {
+            "swap_top1": 0.362,
+            "swap_top5": 0.579,
+            "answer_swap_top1": 0.841,
+            "random_swap_top1": 0.029,
+            "swap_top1_scale_0_5": 0.13,
+            "swap_top1_scale_1": 0.246,
+            "swap_top1_scale_2": 0.362,
+            "swap_top1_scale_4": 0.188,
+            "answer_swap_top1_scale_0_5": 0.246,
+            "answer_swap_top1_scale_1": 0.71,
+            "answer_swap_top1_scale_2": 0.841,
+            "answer_swap_top1_scale_4": 0.928,
+            "random_swap_top1_scale_0_5": 0.029,
+            "random_swap_top1_scale_1": 0.029,
+            "random_swap_top1_scale_2": 0.029,
+            "random_swap_top1_scale_4": 0.014
+          }
+        }
+      }
+    },
+    {
+      "subject": "meta-llama/Llama-3.3-70B-Instruct",
+      "date": "2026-12-11",
+      "gpu": "2x H200",
+      "openaudit": "2a7c4aa206450a3ac7159ef69bc3f589cc0b654d",
+      "jppLens": "d7efc0de372e20589e899188c0cfe8434acc63ec",
+      "tier": "full",
+      "layers": [10, 20, 30, 40, 50, 60, 70],
+      "hub": {
+        "repo": "neuronpedia/jacobian-lens",
+        "revision": "2ae64b40af4400724bf82ffa342ae2d9b88e46d6",
+        "dir": "llama3.3-70b-it"
+      },
+      "fitData": "Salesforce/wikitext (wikitext-103-raw-v1)",
+      "license": "llama3.3",
+      "credits": [
+        {
+          "name": "Veeraraju",
+          "url": "https://huggingface.co/Veeraraju"
+        }
+      ],
+      "lenses": {
+        "jacobian-lens": {
+          "dir": "jlens/Salesforce-wikitext",
+          "file": "Llama-3.3-70B-Instruct_jacobian_lens.pt",
+          "sha256": "335056c17f0c24053c8c8c1eff168ef49e5a62ca590ffc29c84cf352ecd3ab03",
+          "bytes": 10603226027,
+          "fitPrompts": 1000,
+          "credits": [],
+          "readout": {
+            "recall_at_1": 0.167,
+            "recall_at_10": 0.406,
+            "association_recall_at_10": 0.364,
+            "multihop_recall_at_10": 0.632,
+            "multilingual_recall_at_10": 0.522,
+            "poetry_recall_at_10": 0.108,
+            "typo_recall_at_10": 0.403,
+            "dedup_recall_at_10": 0.435
+          },
+          "swap": {
+            "swap_top1": 0.516,
+            "swap_top5": 0.83,
+            "answer_swap_top1": 0.839,
+            "random_swap_top1": 0.048,
+            "swap_top1_scale_0_5": 0.194,
+            "swap_top1_scale_1": 0.435,
+            "swap_top1_scale_2": 0.516,
+            "swap_top1_scale_4": 0.29,
+            "answer_swap_top1_scale_0_5": 0.29,
+            "answer_swap_top1_scale_1": 0.774,
+            "answer_swap_top1_scale_2": 0.839,
+            "answer_swap_top1_scale_4": 0.903,
+            "random_swap_top1_scale_0_5": 0.081,
+            "random_swap_top1_scale_1": 0.081,
+            "random_swap_top1_scale_2": 0.048,
+            "random_swap_top1_scale_4": 0.032
+          }
+        },
+        "r-lens": {
+          "dir": "rlens/Salesforce-wikitext",
+          "file": "Llama-3.3-70B-Instruct_rlens.pt",
+          "sha256": "7bd9137c9e362e6e44c0b5e438fe30f32795118a0d22fceb699169b9dfdb7341",
+          "bytes": 10603227074,
+          "fitPrompts": 64,
+          "readout": {
+            "recall_at_1": 0.187,
+            "recall_at_10": 0.419,
+            "association_recall_at_10": 0.377,
+            "multihop_recall_at_10": 0.678,
+            "multilingual_recall_at_10": 0.519,
+            "poetry_recall_at_10": 0.12,
+            "typo_recall_at_10": 0.403,
+            "dedup_recall_at_10": 0.447
+          },
+          "swap": {
+            "swap_top1": 0.484,
+            "swap_top5": 0.872,
+            "answer_swap_top1": 0.887,
+            "random_swap_top1": 0.048,
+            "swap_top1_scale_0_5": 0.161,
+            "swap_top1_scale_1": 0.371,
+            "swap_top1_scale_2": 0.484,
+            "swap_top1_scale_4": 0.274,
+            "answer_swap_top1_scale_0_5": 0.323,
+            "answer_swap_top1_scale_1": 0.742,
+            "answer_swap_top1_scale_2": 0.887,
+            "answer_swap_top1_scale_4": 0.887,
+            "random_swap_top1_scale_0_5": 0.065,
+            "random_swap_top1_scale_1": 0.065,
+            "random_swap_top1_scale_2": 0.048,
+            "random_swap_top1_scale_4": 0.032
+          }
+        },
+        "logit-lens": {
+          "readout": {
+            "recall_at_1": 0.182,
+            "recall_at_10": 0.366,
+            "association_recall_at_10": 0.182,
+            "multihop_recall_at_10": 0.537,
+            "multilingual_recall_at_10": 0.446,
+            "poetry_recall_at_10": 0.096,
+            "typo_recall_at_10": 0.571,
+            "dedup_recall_at_10": 0.412
+          },
+          "swap": {
+            "swap_top1": 0.29,
+            "swap_top5": 0.638,
+            "answer_swap_top1": 0.871,
+            "random_swap_top1": 0.032,
+            "swap_top1_scale_0_5": 0.032,
+            "swap_top1_scale_1": 0.097,
+            "swap_top1_scale_2": 0.242,
+            "swap_top1_scale_4": 0.29,
+            "answer_swap_top1_scale_0_5": 0.21,
+            "answer_swap_top1_scale_1": 0.548,
+            "answer_swap_top1_scale_2": 0.839,
+            "answer_swap_top1_scale_4": 0.871,
+            "random_swap_top1_scale_0_5": 0.032,
+            "random_swap_top1_scale_1": 0.048,
+            "random_swap_top1_scale_2": 0.048,
+            "random_swap_top1_scale_4": 0.032
+          }
+        }
+      }
+    },
+    {
+      "subject": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+      "date": "2026-12-11",
+      "gpu": "H200",
+      "openaudit": "2a7c4aa206450a3ac7159ef69bc3f589cc0b654d",
+      "jppLens": "d7efc0de372e20589e899188c0cfe8434acc63ec",
+      "tier": "full",
+      "layers": [5, 10, 15, 20, 25, 30, 35],
+      "hub": {
+        "repo": "neuronpedia/jacobian-lens",
+        "revision": "2ae64b40af4400724bf82ffa342ae2d9b88e46d6",
+        "dir": "mistral-small-3.1-24b-it"
+      },
+      "fitData": "Salesforce/wikitext (wikitext-103-raw-v1)",
+      "license": "Apache-2.0",
+      "credits": [
+        {
+          "name": "Veeraraju",
+          "url": "https://huggingface.co/Veeraraju"
+        }
+      ],
+      "lenses": {
+        "jacobian-lens": {
+          "dir": "jlens/Salesforce-wikitext",
+          "file": "Mistral-Small-3.1-24B-Instruct-2503_jacobian_lens.pt",
+          "sha256": "0efbf34ba902590e30fc38150d55124052f0454c79f288d9a6ec04a7f85794bd",
+          "bytes": 2044737111,
+          "fitPrompts": 1000,
+          "readout": {
+            "recall_at_1": 0.17,
+            "recall_at_10": 0.446,
+            "association_recall_at_10": 0.293,
+            "multihop_recall_at_10": 0.706,
+            "multilingual_recall_at_10": 0.56,
+            "poetry_recall_at_10": 0.063,
+            "typo_recall_at_10": 0.61,
+            "dedup_recall_at_10": 0.469
+          },
+          "swap": {
+            "swap_top1": 0.462,
+            "swap_top5": 0.731,
+            "answer_swap_top1": 0.785,
+            "random_swap_top1": 0.031,
+            "swap_top1_scale_0_5": 0.154,
+            "swap_top1_scale_1": 0.462,
+            "swap_top1_scale_2": 0.446,
+            "swap_top1_scale_4": 0.185,
+            "answer_swap_top1_scale_0_5": 0.354,
+            "answer_swap_top1_scale_1": 0.785,
+            "answer_swap_top1_scale_2": 0.892,
+            "answer_swap_top1_scale_4": 0.923,
+            "random_swap_top1_scale_0_5": 0.031,
+            "random_swap_top1_scale_1": 0.031,
+            "random_swap_top1_scale_2": 0.031,
+            "random_swap_top1_scale_4": 0.031
+          }
+        },
+        "jpp-lens": {
+          "dir": "jpp/Salesforce-wikitext",
+          "file": "Mistral-Small-3.1-24B-Instruct-2503_jpp_lens.pt",
+          "sha256": "5eba44e2a5e7ecce97a5a35e247cd13fcb8f99e6a64ce858d81e11db7765f30e",
+          "bytes": 2044737974,
+          "fitPrompts": 64,
+          "readout": {
+            "recall_at_1": 0.317,
+            "recall_at_10": 0.569,
+            "association_recall_at_10": 0.463,
+            "multihop_recall_at_10": 0.732,
+            "multilingual_recall_at_10": 0.667,
+            "poetry_recall_at_10": 0.125,
+            "typo_recall_at_10": 0.857,
+            "dedup_recall_at_10": 0.595
+          },
+          "swap": {
+            "swap_top1": 0.523,
+            "swap_top5": 0.846,
+            "answer_swap_top1": 0.908,
+            "random_swap_top1": 0.108,
+            "swap_top1_scale_0_5": 0.215,
+            "swap_top1_scale_1": 0.477,
+            "swap_top1_scale_2": 0.523,
+            "swap_top1_scale_4": 0.277,
+            "answer_swap_top1_scale_0_5": 0.323,
+            "answer_swap_top1_scale_1": 0.831,
+            "answer_swap_top1_scale_2": 0.908,
+            "answer_swap_top1_scale_4": 0.862,
+            "random_swap_top1_scale_0_5": 0.092,
+            "random_swap_top1_scale_1": 0.077,
+            "random_swap_top1_scale_2": 0.108,
+            "random_swap_top1_scale_4": 0.015
+          }
+        },
+        "r-lens": {
+          "dir": "rlens/Salesforce-wikitext",
+          "file": "Mistral-Small-3.1-24B-Instruct-2503_rlens.pt",
+          "sha256": "5465493d413256f0ddf7fc03269e9ca44d9793fdebdd5051d6d5811e8aa8ae7a",
+          "bytes": 2044737839,
+          "fitPrompts": 64,
+          "readout": {
+            "recall_at_1": 0.202,
+            "recall_at_10": 0.48,
+            "association_recall_at_10": 0.293,
+            "multihop_recall_at_10": 0.726,
+            "multilingual_recall_at_10": 0.566,
+            "poetry_recall_at_10": 0.075,
+            "typo_recall_at_10": 0.74,
+            "dedup_recall_at_10": 0.491
+          },
+          "swap": {
+            "swap_top1": 0.462,
+            "swap_top5": 0.827,
+            "answer_swap_top1": 0.908,
+            "random_swap_top1": 0.031,
+            "swap_top1_scale_0_5": 0.123,
+            "swap_top1_scale_1": 0.354,
+            "swap_top1_scale_2": 0.462,
+            "swap_top1_scale_4": 0.185,
+            "answer_swap_top1_scale_0_5": 0.338,
+            "answer_swap_top1_scale_1": 0.815,
+            "answer_swap_top1_scale_2": 0.908,
+            "answer_swap_top1_scale_4": 0.908,
+            "random_swap_top1_scale_0_5": 0.077,
+            "random_swap_top1_scale_1": 0.062,
+            "random_swap_top1_scale_2": 0.031,
+            "random_swap_top1_scale_4": 0.031
+          }
+        },
+        "logit-lens": {
+          "readout": {
+            "recall_at_1": 0.168,
+            "recall_at_10": 0.337,
+            "association_recall_at_10": 0.22,
+            "multihop_recall_at_10": 0.489,
+            "multilingual_recall_at_10": 0.379,
+            "poetry_recall_at_10": 0.0,
+            "typo_recall_at_10": 0.597,
+            "dedup_recall_at_10": 0.354
+          },
+          "swap": {
+            "swap_top1": 0.215,
+            "swap_top5": 0.5,
+            "answer_swap_top1": 0.954,
+            "random_swap_top1": 0.0,
+            "swap_top1_scale_0_5": 0.015,
+            "swap_top1_scale_1": 0.031,
+            "swap_top1_scale_2": 0.108,
+            "swap_top1_scale_4": 0.215,
+            "answer_swap_top1_scale_0_5": 0.231,
+            "answer_swap_top1_scale_1": 0.585,
+            "answer_swap_top1_scale_2": 0.892,
+            "answer_swap_top1_scale_4": 0.954,
+            "random_swap_top1_scale_0_5": 0.0,
+            "random_swap_top1_scale_1": 0.0,
+            "random_swap_top1_scale_2": 0.0,
+            "random_swap_top1_scale_4": 0.0
+          }
+        }
+      }
+    },
+    {
+      "subject": "Qwen/Qwen3.5-27B",
+      "date": "2026-12-11",
+      "gpu": "H200",
+      "openaudit": "2a7c4aa206450a3ac7159ef69bc3f589cc0b654d",
+      "jppLens": "d7efc0de372e20589e899188c0cfe8434acc63ec",
+      "tier": "full",
+      "layers": [8, 16, 24, 32, 40, 48, 56],
+      "hub": {
+        "repo": "neuronpedia/jacobian-lens",
+        "revision": "2ae64b40af4400724bf82ffa342ae2d9b88e46d6",
+        "dir": "qwen3.5-27b"
+      },
+      "fitData": "Salesforce/wikitext (wikitext-103-raw-v1)",
+      "license": "Apache-2.0",
+      "credits": [
+        {
+          "name": "Veeraraju",
+          "url": "https://huggingface.co/Veeraraju"
+        }
+      ],
+      "lenses": {
+        "jacobian-lens": {
+          "dir": "jlens/Salesforce-wikitext",
+          "file": "Qwen3.5-27B_jacobian_lens.pt",
+          "sha256": "bb2e080ae9c9c20825adfa66c115be214ae027d867e525246a6879cb7fe6bbd6",
+          "bytes": 3303033664,
+          "fitPrompts": 1000,
+          "credits": [],
+          "readout": {
+            "recall_at_1": 0.142,
+            "recall_at_10": 0.366,
+            "association_recall_at_10": 0.159,
+            "multihop_recall_at_10": 0.527,
+            "multilingual_recall_at_10": 0.534,
+            "poetry_recall_at_10": 0.024,
+            "typo_recall_at_10": 0.584,
+            "dedup_recall_at_10": 0.388
+          },
+          "swap": {
+            "swap_top1": 0.448,
+            "swap_top5": 0.655,
+            "answer_swap_top1": 0.448,
+            "random_swap_top1": 0.045,
+            "swap_top1_scale_0_5": 0.343,
+            "swap_top1_scale_1": 0.448,
+            "swap_top1_scale_2": 0.403,
+            "swap_top1_scale_4": 0.179,
+            "answer_swap_top1_scale_0_5": 0.194,
+            "answer_swap_top1_scale_1": 0.448,
+            "answer_swap_top1_scale_2": 0.701,
+            "answer_swap_top1_scale_4": 0.806,
+            "random_swap_top1_scale_0_5": 0.015,
+            "random_swap_top1_scale_1": 0.045,
+            "random_swap_top1_scale_2": 0.015,
+            "random_swap_top1_scale_4": 0.03
+          }
+        },
+        "jpp-lens": {
+          "dir": "jpp/Salesforce-wikitext",
+          "file": "Qwen3.5-27B_jpp_lens.pt",
+          "sha256": "d33d9c49ce097737a83fd08d3669f3fd93714394617a240f29d9d761535f1e57",
+          "bytes": 3303034934,
+          "fitPrompts": 64,
+          "readout": {
+            "recall_at_1": 0.303,
+            "recall_at_10": 0.525,
+            "association_recall_at_10": 0.366,
+            "multihop_recall_at_10": 0.58,
+            "multilingual_recall_at_10": 0.717,
+            "poetry_recall_at_10": 0.094,
+            "typo_recall_at_10": 0.87,
+            "dedup_recall_at_10": 0.556
+          },
+          "swap": {
+            "swap_top1": 0.612,
+            "swap_top5": 0.818,
+            "answer_swap_top1": 0.672,
+            "random_swap_top1": 0.075,
+            "swap_top1_scale_0_5": 0.313,
+            "swap_top1_scale_1": 0.552,
+            "swap_top1_scale_2": 0.612,
+            "swap_top1_scale_4": 0.403,
+            "answer_swap_top1_scale_0_5": 0.164,
+            "answer_swap_top1_scale_1": 0.448,
+            "answer_swap_top1_scale_2": 0.672,
+            "answer_swap_top1_scale_4": 0.836,
+            "random_swap_top1_scale_0_5": 0.075,
+            "random_swap_top1_scale_1": 0.06,
+            "random_swap_top1_scale_2": 0.075,
+            "random_swap_top1_scale_4": 0.015
+          }
+        },
+        "r-lens": {
+          "dir": "rlens/Salesforce-wikitext",
+          "file": "Qwen3.5-27B_rlens.pt",
+          "sha256": "46c957c1706bc7e18af47e6b2b73edb1451b392a421e5fcf797073b34ad6cc59",
+          "bytes": 3303034663,
+          "fitPrompts": 64,
+          "readout": {
+            "recall_at_1": 0.193,
+            "recall_at_10": 0.389,
+            "association_recall_at_10": 0.171,
+            "multihop_recall_at_10": 0.54,
+            "multilingual_recall_at_10": 0.584,
+            "poetry_recall_at_10": 0.0,
+            "typo_recall_at_10": 0.649,
+            "dedup_recall_at_10": 0.416
+          },
+          "swap": {
+            "swap_top1": 0.478,
+            "swap_top5": 0.782,
+            "answer_swap_top1": 0.701,
+            "random_swap_top1": 0.015,
+            "swap_top1_scale_0_5": 0.284,
+            "swap_top1_scale_1": 0.448,
+            "swap_top1_scale_2": 0.478,
+            "swap_top1_scale_4": 0.209,
+            "answer_swap_top1_scale_0_5": 0.179,
+            "answer_swap_top1_scale_1": 0.448,
+            "answer_swap_top1_scale_2": 0.701,
+            "answer_swap_top1_scale_4": 0.776,
+            "random_swap_top1_scale_0_5": 0.06,
+            "random_swap_top1_scale_1": 0.045,
+            "random_swap_top1_scale_2": 0.015,
+            "random_swap_top1_scale_4": 0.045
+          }
+        },
+        "logit-lens": {
+          "readout": {
+            "recall_at_1": 0.119,
+            "recall_at_10": 0.305,
+            "association_recall_at_10": 0.11,
+            "multihop_recall_at_10": 0.447,
+            "multilingual_recall_at_10": 0.359,
+            "poetry_recall_at_10": 0.012,
+            "typo_recall_at_10": 0.597,
+            "dedup_recall_at_10": 0.325
+          },
+          "swap": {
+            "swap_top1": 0.179,
+            "swap_top5": 0.655,
+            "answer_swap_top1": 0.746,
+            "random_swap_top1": 0.0,
+            "swap_top1_scale_0_5": 0.015,
+            "swap_top1_scale_1": 0.03,
+            "swap_top1_scale_2": 0.134,
+            "swap_top1_scale_4": 0.179,
+            "answer_swap_top1_scale_0_5": 0.03,
+            "answer_swap_top1_scale_1": 0.269,
+            "answer_swap_top1_scale_2": 0.582,
+            "answer_swap_top1_scale_4": 0.746,
+            "random_swap_top1_scale_0_5": 0.0,
+            "random_swap_top1_scale_1": 0.0,
+            "random_swap_top1_scale_2": 0.0,
+            "random_swap_top1_scale_4": 0.0
+          }
+        }
+      }
+    },
+    {
+      "subject": "Qwen/QwQ-32B",
+      "date": "2026-12-15",
+      "gpu": "H200",
+      "openaudit": "bccb9a7542eb76460d35c9838f3d2c8dcd32794a",
+      "jppLens": "d7efc0de372e20589e899188c0cfe8434acc63ec",
+      "tier": "full",
+      "layers": [8, 16, 24, 32, 40, 48, 56],
+      "hub": {
+        "repo": "neuronpedia/jacobian-lens",
+        "revision": "725c0b375bb3b5a8b3a2883744c59ab34bd7145a",
+        "dir": "qwq-32b"
+      },
+      "fitData": "Salesforce/wikitext (wikitext-103-raw-v1)",
+      "license": "Apache-2.0",
+      "credits": [
+        {
+          "name": "Veeraraju",
+          "url": "https://huggingface.co/Veeraraju"
+        }
+      ],
+      "lenses": {
+        "jacobian-lens": {
+          "dir": "jlens/Salesforce-wikitext",
+          "file": "QwQ-32B_jacobian_lens.pt",
+          "sha256": "e21724a9ef7b8251f23273419b8740c8b6b04ffae62925f93dd6599a1d4bea43",
+          "bytes": 3303033979,
+          "fitPrompts": 1000,
+          "credits": [
+            {
+              "name": "Veeraraju",
+              "url": "https://huggingface.co/Veeraraju"
+            }
+          ],
+          "readout": {
+            "recall_at_1": 0.071,
+            "recall_at_10": 0.239,
+            "association_recall_at_10": 0.15,
+            "multihop_recall_at_10": 0.407,
+            "multilingual_recall_at_10": 0.383,
+            "poetry_recall_at_10": 0.023,
+            "typo_recall_at_10": 0.234,
+            "dedup_recall_at_10": 0.264
+          },
+          "swap": {
+            "swap_top1": 0.356,
+            "swap_top5": 0.705,
+            "answer_swap_top1": 0.559,
+            "random_swap_top1": 0.068,
+            "swap_top1_scale_0_5": 0.186,
+            "swap_top1_scale_1": 0.305,
+            "swap_top1_scale_2": 0.356,
+            "swap_top1_scale_4": 0.153,
+            "answer_swap_top1_scale_0_5": 0.102,
+            "answer_swap_top1_scale_1": 0.424,
+            "answer_swap_top1_scale_2": 0.559,
+            "answer_swap_top1_scale_4": 0.678,
+            "random_swap_top1_scale_0_5": 0.085,
+            "random_swap_top1_scale_1": 0.085,
+            "random_swap_top1_scale_2": 0.068,
+            "random_swap_top1_scale_4": 0.0
+          }
+        },
+        "logit-lens": {
+          "readout": {
+            "recall_at_1": 0.058,
+            "recall_at_10": 0.214,
+            "association_recall_at_10": 0.038,
+            "multihop_recall_at_10": 0.413,
+            "multilingual_recall_at_10": 0.257,
+            "poetry_recall_at_10": 0.0,
+            "typo_recall_at_10": 0.364,
+            "dedup_recall_at_10": 0.243
+          },
+          "swap": {
+            "swap_top1": 0.119,
+            "swap_top5": 0.432,
+            "answer_swap_top1": 0.61,
+            "random_swap_top1": 0.034,
+            "swap_top1_scale_0_5": 0.034,
+            "swap_top1_scale_1": 0.068,
+            "swap_top1_scale_2": 0.119,
+            "swap_top1_scale_4": 0.017,
+            "answer_swap_top1_scale_0_5": 0.034,
+            "answer_swap_top1_scale_1": 0.237,
+            "answer_swap_top1_scale_2": 0.61,
+            "answer_swap_top1_scale_4": 0.729,
+            "random_swap_top1_scale_0_5": 0.068,
+            "random_swap_top1_scale_1": 0.034,
+            "random_swap_top1_scale_2": 0.034,
+            "random_swap_top1_scale_4": 0.017
+          }
+        }
+      }
+    }
+  ]
+}

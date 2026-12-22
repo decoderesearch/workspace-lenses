@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Install (CPU torch)
+        run: uv sync --locked --extra cpu --extra dev --extra mirror
+      - name: Lint
+        run: uv run ruff check .
+      - name: Tests
+        run: uv run pytest -v
+
+  e2e:
+    # Fits a J-Lens, an R-Lens and a J++ Lens on HuggingFaceTB/SmolLM2-135M through the CLI and
+    # checks each against the exact Jacobian (src/workspace_lenses/tests/test_e2e_smollm2.py).
+    # 45 to over 75 min on the 2-core runner, so it runs only when started by hand
+    # (Actions > CI > Run workflow).
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Cache Hugging Face downloads
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ hashFiles('src/workspace_lenses/tests/test_e2e_smollm2.py') }}
+          restore-keys: hf-
+      - name: Install (CPU torch)
+        run: uv sync --locked --extra cpu --extra dev --extra mirror
+      - name: End-to-end fits
+        run: uv run pytest -m e2e -v -s

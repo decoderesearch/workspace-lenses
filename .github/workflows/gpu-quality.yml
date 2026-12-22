@@ -1,0 +1,71 @@
+name: GPU quality
+
+# Fits a J-Lens, an R-Lens and a J++ Lens on Qwen2.5-1.5B-Instruct with the recipe's settings on
+# a GPU, scores them and the published Neuronpedia lenses with `jpp evaluate`, and fails if ours
+# do not beat the logit lens or stray from the published ones
+# (src/workspace_lenses/jobs/ci/check_quality.py). The CPU CI (ci.yml) checks that the fits are
+# exact on a tiny model; this checks that a real-size fit is good.
+#
+# Runner: a managed GPU label from the WL_GPU_RUNS_ON repository (or org) variable, defaulting to
+# machine.dev's L4 (24 GB). The org must be connected to machine.dev. `runs-on` is evaluated
+# before a job's environment, so an environment-scoped variable reads as empty here.
+# HF_TOKEN (repository secret) is optional for this model; it avoids anonymous rate limits.
+#
+# Cost: on an RTX 5090 the run takes 17 min; an L4 is roughly 3x slower, so expect about an
+# hour, billed per minute. It runs on demand, not on every push.
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Hugging Face model
+        default: Qwen/Qwen2.5-1.5B-Instruct
+      np_model_id:
+        description: Neuronpedia model id (its published lenses are the comparison)
+        default: qwen2.5-1.5b-it
+  # schedule:
+  #   - cron: "0 6 * * 1"  # Mondays 06:00 UTC
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gpu-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ${{ vars.WL_GPU_RUNS_ON || 'machine/gpu=l4' }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - name: GPU sanity (driver present)
+        run: nvidia-smi || { echo "::error::No GPU visible on this runner"; exit 1; }
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Install (CUDA torch)
+        run: uv sync --locked --extra cu128 --extra dev
+      - name: Cache Hugging Face downloads
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: hf-gpu-quality-${{ inputs.model || 'Qwen/Qwen2.5-1.5B-Instruct' }}
+          restore-keys: hf-gpu-quality-
+      - name: Fit, score and check
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: >-
+          src/workspace_lenses/jobs/ci/gpu-quality.sh
+          "${{ inputs.model || 'Qwen/Qwen2.5-1.5B-Instruct' }}"
+          "${{ inputs.np_model_id || 'qwen2.5-1.5b-it' }}"
+          "$RUNNER_TEMP/gpu-quality"
+      - name: Keep the scores
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gpu-quality-scores
+          path: |
+            ${{ runner.temp }}/gpu-quality/timings.txt
+            ${{ runner.temp }}/gpu-quality/eval_ranks_pass_at_k.csv

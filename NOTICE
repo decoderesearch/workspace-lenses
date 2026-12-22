@@ -1,5 +1,6 @@
-J++ Lens
-Copyright 2026 Kola Ayonrinde
+workspace-lenses
+Copyright 2026 Kola Ayonrinde (J++ Lens)
+Copyright 2026 Neuronpedia
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
@@ -8,17 +9,17 @@ This product includes software and data from the following projects.
 1. Jacobian lens reference implementation, Copyright 2026 Anthropic PBC, Apache License 2.0.
    https://github.com/anthropics/jacobian-lens (commit 581d398613e5602a5af361e1c34d3a92ea82ba8e)
 
-   - src/jlens/ is vendored from that repository's jlens/ package, and src/jlens/tests/ from
+   - src/workspace_lenses/core/jlens/ is vendored from that repository's jlens/ package, and src/workspace_lenses/core/jlens/tests/ from
      its tests/ directory (tiny.py and test_hf_layout.py). Changes: the fitting, lens and
      visualisation modules and their data were removed (fitting and lenses live in
-     src/workspace_lens/), the package exports were reduced to match, the slice-visualisation
+     src/workspace_lenses/fit/ and src/workspace_lenses/core/lenses/), the package exports were reduced to match, the slice-visualisation
      example prompts were removed from examples.py, and docstrings that referred to the removed
      modules were edited.
-   - src/workspace_lens/fitting/jacobian_fitting.py and src/workspace_lens/lenses/base_lens.py
+   - src/workspace_lenses/fit/jacobian_fitting.py and src/workspace_lenses/core/lenses/base_lens.py
      are derived from jlens/fitting.py and jlens/lens.py of that repository, with substantial
      changes (expert Jacobians, the LRP backward pass, checkpointing, multi-stream residuals).
-     src/workspace_lens/utils.py (the position mask) is derived from jlens/fitting.py.
-     src/workspace_lens/tests/test_fitting.py, test_lenses.py and test_utils.py are derived
+     src/workspace_lenses/core/utils.py (the position mask) is derived from jlens/fitting.py.
+     src/workspace_lenses/tests/test_fitting.py, test_lenses.py and test_utils.py are derived
      from its tests.
    - The evaluation data in data/jlens/ (the lens-eval-*.json files, probe-swap.json and the
      README files) is from that repository's data/ directory. The README files are trimmed to
@@ -28,6 +29,43 @@ This product includes software and data from the following projects.
 2. R-Lens (Relevance Propagation Jacobian lens), by Camila Blank and Agam Bhatia.
    https://huggingface.co/camilablank/workspace-lenses
 
-   The LRP backward-pass rules in src/workspace_lens/lrp/lrp.py (the LN rule on RMSNorms, the
+   The LRP backward-pass rules in src/workspace_lenses/families/lrp.py (the LN rule on RMSNorms, the
    identity and half rules on gated MLPs, and the mixture-of-experts and multi-stream rules) are
    adapted from their implementation.
+
+3. J++ Lens, by Kola Ayonrinde, Apache License 2.0.
+   https://github.com/safety-research/jpp_lens
+
+   This repository is a fork of that project with its history. Everything under
+   src/workspace_lenses/ not listed elsewhere in this file (the expert and LRP fitters, routing,
+   condense_experts, lenses, the evals, jpp_cli.py, quickstart.py) is from it, moved from
+   src/workspace_lens/, src/lens_evals/ and scripts/ and renamed.
+
+4. Neuronpedia, Copyright 2026 Neuronpedia, Apache License 2.0.
+   https://github.com/hijohnnylin/neuronpedia (utils/neuronpedia-utils/neuronpedia_utils/jlens/)
+
+   - src/workspace_lenses/fit/jlens/fitting.py and lens.py are Neuronpedia's copy of
+     jlens/fitting.py and jlens/lens.py of anthropics/jacobian-lens (item 1), with per-prompt
+     convergence tracking (FitProgress); imports point at the vendored hooks and protocol.
+   - fit/jlens/run.py (fit_lens.py, a Neuronpedia-adapted copy of the upstream demo/fit_lens.py)
+     and fit/jlens/run_all.py (run-all-fit-lens.py), export/external.py (convert-external-lens.py),
+     export/interp_engine.py (jpp/convert-jpp-lens.py), export/backfill.py
+     (backfill-config-environment.py) and core/dequant_mlx.py (jpp/dequant_mlx.py), with their
+     paths and entry points changed for this package. data/neuronpedia/np_model_to_hf.json and
+     docs/neuronpedia-*.md are from the same place.
+   - src/workspace_lenses/mirror/hf_mirror.py, local.py and warm.py are Neuronpedia's model-mirror
+     tools (mirror_models.py, mirror_local.py, warm_mirror.py). mirror/purge.py is new.
+
+5. OpenAudit, Apache License 2.0 (data/scripts/workspace-lenses at commit c1e5254e).
+
+   - export/check.py (check_lens.py), core/cpu_threads.py, jobs/bench_rows.py,
+     evals/probe_swap_controls.py (probe_swap.py), evals/readout_samples.py,
+     evals/readout_prompt.py, evals/summarize.py (summarize_eval.py), evals/dedup.py,
+     evals/strip_rule.py, jobs/pod/fit-rlens.sh, fit-jpp.sh, run_queue.sh and queue.example.tsv,
+     data/openaudit/harness-runs.json and docs/openaudit-workspace-lenses.md, changed to run
+     through this package's CLI.
+   - The Gemma 2, Gemma 3 and Llama RelP registration (jpp_families.py) is now
+     src/workspace_lenses/families/gemma.py, llama.py and exact_activations.py; it follows the
+     registration used for bubskee/gemma-3-12b-pt-r-jpp-lenses. router_chunks.sh is now
+     `fit-router --chunks`; jpp_cli_gpu.py's GPU router is `fit-router --fit-device`;
+     router-ram.patch is applied: router activations stay in the model dtype.
